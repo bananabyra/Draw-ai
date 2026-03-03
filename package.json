@@ -1,0 +1,23 @@
+{
+  "name": "tank-battle-3d",
+  "version": "1.0.0",
+  "description": "A fully browser-playable **3D tank game** built with [Three.js](https://threejs.org/).   Destroy enemy AI bots across **3 progressively harder levels** to claim victory!",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bananabyra/Draw-ai.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/bananabyra/Draw-ai/issues"
+  },
+  "homepage": "https://github.com/bananabyra/Draw-ai#readme",
+  "dependencies": {
+    "three": "^0.128.0"
+  }
+}

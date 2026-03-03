@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>3D Tank Battle</title>
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+    <!-- ── Game canvas ─────────────────────────────────────────── -->
+    <canvas id="gameCanvas"></canvas>
+
+    <!-- ── HUD (visible while playing) ──────────────────────────── -->
+    <div id="hud">
+        <div id="level-box">
+            <div style="font-size:11px;color:#aaa;text-transform:uppercase;letter-spacing:2px;">Stage</div>
+            <div id="level-name">Level 1</div>
+        </div>
+
+        <div id="score-box">
+            <div id="score-label">Score</div>
+            <div id="score-value">0</div>
+        </div>
+
+        <div id="health-bar-container">
+            <div id="health-label">Hull Integrity</div>
+            <div id="health-bar-bg">
+                <div id="health-bar"></div>
+            </div>
+        </div>
+
+        <div id="enemy-box">
+            <div style="font-size:11px;color:#aaa;text-transform:uppercase;letter-spacing:2px;">Enemies</div>
+            <div id="enemy-count">0</div>
+        </div>
+
+        <div id="crosshair"></div>
+
+        <div id="controls-hint">
+            W / A / S / D &nbsp;–&nbsp; Move &nbsp;&nbsp;|&nbsp;&nbsp; SPACE / F &nbsp;–&nbsp; Shoot
+        </div>
+
+        <div id="message-banner"></div>
+    </div>
+
+    <!-- ── Main Menu ─────────────────────────────────────────────── -->
+    <div id="menu" class="screen">
+        <h1>🛡 TANK BATTLE</h1>
+        <p style="margin-top:4px;color:#f1c40f;font-size:13px;letter-spacing:3px;text-transform:uppercase;">
+            3D &nbsp;·&nbsp; Bots &nbsp;·&nbsp; 3 Levels
+        </p>
+        <p style="margin-top:20px;">
+            Drive your tank, destroy enemy bots and clear all three stages to claim victory!
+        </p>
+        <button id="btn-play" class="big-btn">▶  Play</button>
+        <div class="key-list">
+            <span>W</span> / <span>A</span> / <span>S</span> / <span>D</span> &nbsp; Move &amp; Rotate
+            &nbsp;&nbsp;
+            <span>SPACE</span> or <span>F</span> &nbsp; Shoot
+        </div>
+    </div>
+
+    <!-- ── Level Complete screen ─────────────────────────────────── -->
+    <div id="level-complete" class="screen">
+        <h2>✔ Level Complete!</h2>
+        <div id="lc-level-name" style="color:#aaa;font-size:14px;margin-bottom:8px;"></div>
+        <p>Score: <strong id="lc-score" style="color:#f1c40f;">0</strong></p>
+        <button id="btn-next-level" class="big-btn">Next Level ▶</button>
+    </div>
+
+    <!-- ── Game Over screen ──────────────────────────────────────── -->
+    <div id="game-over" class="screen">
+        <h2>☠ Game Over</h2>
+        <p>Your tank was destroyed.</p>
+        <p>Score: <strong id="go-score" style="color:#f1c40f;">0</strong></p>
+        <button id="btn-restart" class="big-btn">↺  Try Again</button>
+    </div>
+
+    <!-- ── Victory screen ────────────────────────────────────────── -->
+    <div id="win-screen" class="screen">
+        <h1>🏆 VICTORY!</h1>
+        <p>You defeated all enemy forces across all three levels!</p>
+        <div id="win-final-score">0</div>
+        <p style="font-size:13px;color:#aaa;">Final Score</p>
+        <button id="btn-play-again" class="big-btn">▶  Play Again</button>
+    </div>
+
+    <!-- ── Scripts ───────────────────────────────────────────────── -->
+    <!-- Three.js r128 (vendored locally) -->
+    <script src="vendor/three.min.js"></script>
+    <script src="js/levels.js"></script>
+    <script src="js/tank.js"></script>
+    <script src="js/bot.js"></script>
+    <script src="js/game.js"></script>
+
+</body>
+</html>
